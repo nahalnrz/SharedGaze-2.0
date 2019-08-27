@@ -85,54 +85,54 @@ public class ExperimentLogger : MonoBehaviour {
 
     public String methodState() {
         String str = "";
-        if (lrs.ray && lrs.follow && lrs.jitter) {
-            str += "rayfollowjitter";
+        if (lrs.ray && lrs.follow) {
+            str += "rayfollow";
         }
-        else if (lrs.ray && lrs.follow && lrs.acc) {
-            str += "rayfollowacc";
-        }
-        else if (lrs.ray && lrs.follow && lrs.latency)
-        {
-            str += "rayfollowlatency";
-        }
-        else if (lrs.ray && lrs.follow && lrs.lagNew)
-        {
-            str += "rayfollowlag";
-        }
-        else if (lrs.ray && lrs.jitter1) {
-            str += "rayjitter1";
-        }
-        else if (lrs.ray && lrs.jitter2) {
-            str += "rayjitter2";
-        }
-        else if (lrs.ray && lrs.jitter3) {
-            str += "rayjitter3";
-        }
-        else if (lrs.ray && lrs.jitter4) {
-            str += "rayjitter4";
-        }
-        else if (lrs.ray && lrs.jitter5) {
-            str += "rayjitter5";
-        }
-        else if (lrs.ray && lrs.latency1) {
-            str += "raylatency1";
-        }
-        else if (lrs.ray && lrs.latency2)
-        {
-            str += "raylatency2";
-        }
-        else if (lrs.ray && lrs.latency3)
-        {
-            str += "raylatency3";
-        }
-        else if (lrs.ray && lrs.latency4)
-        {
-            str += "raylatency4";
-        }
-        else if (lrs.ray && lrs.latency5)
-        {
-            str += "raylatency5";
-        }
+        //else if (lrs.ray && lrs.follow && lrs.acc) {
+        //    str += "rayfollowacc";
+        //}
+        //else if (lrs.ray && lrs.follow && lrs.latency)
+        //{
+        //    str += "rayfollowlatency";
+        //}
+        //else if (lrs.ray && lrs.follow && lrs.lagNew)
+        //{
+        //    str += "rayfollowlag";
+        //}
+        //else if (lrs.ray && lrs.jitter1) {
+        //    str += "rayjitter1";
+        //}
+        //else if (lrs.ray && lrs.jitter2) {
+        //    str += "rayjitter2";
+        //}
+        //else if (lrs.ray && lrs.jitter3) {
+        //    str += "rayjitter3";
+        //}
+        //else if (lrs.ray && lrs.jitter4) {
+        //    str += "rayjitter4";
+        //}
+        //else if (lrs.ray && lrs.jitter5) {
+        //    str += "rayjitter5";
+        //}
+        //else if (lrs.ray && lrs.latency1) {
+        //    str += "raylatency1";
+        //}
+        //else if (lrs.ray && lrs.latency2)
+        //{
+        //    str += "raylatency2";
+        //}
+        //else if (lrs.ray && lrs.latency3)
+        //{
+        //    str += "raylatency3";
+        //}
+        //else if (lrs.ray && lrs.latency4)
+        //{
+        //    str += "raylatency4";
+        //}
+        //else if (lrs.ray && lrs.latency5)
+        //{
+        //    str += "raylatency5";
+        //}
         else if (lrs.ray && lrs.acc1)
         {
             str += "rayacc1";
@@ -153,26 +153,97 @@ public class ExperimentLogger : MonoBehaviour {
         {
             str += "rayacc5";
         }
-        else if (lrs.ray && lrs.prob1)
+        else if (lrs.ray && lrs.acc6)
         {
-            str += "raylag1";
+            str += "rayacc6";
         }
-        else if (lrs.ray && lrs.prob2)
+        else if (lrs.ray && lrs.acc7)
         {
-            str += "raylag2";
+            str += "rayacc7";
         }
-        else if (lrs.ray && lrs.prob3)
+        else if (lrs.cursor && lrs.acc1)
         {
-            str += "raylag3";
+            str += "cursoracc1";
         }
-        else if (lrs.ray && lrs.prob4)
+        else if (lrs.cursor && lrs.acc1)
         {
-            str += "raylag4";
+            str += "cursoracc1";
         }
-        else if (lrs.ray && lrs.prob5)
+        else if (lrs.ray && lrs.depthErr0) {
+            str += "rayZ0";
+        }
+        else if (lrs.ray && lrs.depthErr1)
         {
-            str += "raylag5";
+            str += "rayZ1";
         }
+        else if (lrs.ray && lrs.depthErr2)
+        {
+            str += "rayZ2";
+        }
+        else if (lrs.ray && lrs.depthErr3)
+        {
+            str += "rayZ3";
+        }
+        else if (lrs.ray && lrs.depthErr4)
+        {
+            str += "rayZ4";
+        }
+        else if (lrs.ray && lrs.depthErr5)
+        {
+            str += "rayZ5";
+        }
+        else if (lrs.ray && lrs.depthErr6)
+        {
+            str += "rayZ6";
+        }
+        else if (lrs.cursor && lrs.depthErr0)
+        {
+            str += "cursorZ0";
+        }
+        else if (lrs.cursor && lrs.depthErr1)
+        {
+            str += "cursorZ1";
+        }
+        else if (lrs.cursor && lrs.depthErr2)
+        {
+            str += "cursorZ2";
+        }
+        else if (lrs.cursor && lrs.depthErr3)
+        {
+            str += "cursorZ3";
+        }
+        else if (lrs.cursor && lrs.depthErr4)
+        {
+            str += "cursorZ4";
+        }
+        else if (lrs.cursor && lrs.depthErr5)
+        {
+            str += "cursorZ5";
+        }
+        else if (lrs.cursor && lrs.depthErr6)
+        {
+            str += "cursorZ6";
+        }
+        //else if (lrs.ray && lrs.prob1)
+        //{
+        //    str += "raylag1";
+        //}
+        //else if (lrs.ray && lrs.prob2)
+        //{
+        //    str += "raylag2";
+        //}
+        //else if (lrs.ray && lrs.prob3)
+        //{
+        //    str += "raylag3";
+        //}
+        //else if (lrs.ray && lrs.prob4)
+        //{
+        //    str += "raylag4";
+        //}
+        //else if (lrs.ray && lrs.prob5)
+        //{
+        //    str += "raylag5";
+        //}
         else {
             str += "NA";
         }

@@ -1665,25 +1665,25 @@ public class ACELineRendererScriptNew : MonoBehaviour
     }
 
 // Since the anchor code is technically only compiled on the client side, server sends the message to the client to save the transform of the anchor, this function is linked to the Set button
-    public void addAnchor()
-    {
+    //public void addAnchor()
+    //{
 
-        if (!checkState())
-        {
-            GameObject networkObj = GameObject.FindGameObjectWithTag("player");
-            networkObj.GetComponent<NetworkSharedObject>().RpcAddAnchor();
-        }
-    }
+    //    if (!checkState())
+    //    {
+    //        GameObject networkObj = GameObject.FindGameObjectWithTag("player");
+    //        networkObj.GetComponent<NetworkSharedObject>().RpcAddAnchor();
+    //    }
+    //}
     // Server sends the message to the client to remove the saved transform of the anchor, this function is linked to the Set button
-    public void deleteAnchor()
-    {
+    //public void deleteAnchor()
+    //{
 
-        if (!checkState())
-        {
-            GameObject networkObj = GameObject.FindGameObjectWithTag("player");
-            networkObj.GetComponent<NetworkSharedObject>().RpcRemoveAnchor();
-        }
-    }
+    //    if (!checkState())
+    //    {
+    //        GameObject networkObj = GameObject.FindGameObjectWithTag("player");
+    //        networkObj.GetComponent<NetworkSharedObject>().RpcRemoveAnchor();
+    //    }
+    //}
 
     //In this code the anchor is not the same object as our target game object that's why this function is attached to the Set to Anchor button to set the transfrom of the target object to the transform of the anchor
     //this function happens on the server side and tells the clied to run the next function setToAnchor() (which is technically the same) on the client side

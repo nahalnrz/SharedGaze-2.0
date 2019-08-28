@@ -263,24 +263,29 @@ public class NetworkSharedObject : NetworkBehaviour {
     //This is the Rpc call that sends the request for toggling the value for the placing boolean
 
     [ClientRpc]
-    public void RpcAddAnchor() {
+    public void RpcAddAnchor()
+    {
         GameObject anchorObj = GameObject.Find("anchorObj");
-        if (anchorObj.GetComponent<PersistoMaticReplicate>().Placing) {
+        if (anchorObj.GetComponent<PersistoMaticReplicate>().Placing)
+        {
             anchorObj.GetComponent<PersistoMaticReplicate>().TogglePlacing();
 
         }
     }
     //This is the Rpc call that sends the request for toggling the value for the placing boolean
     [ClientRpc]
-    public void RpcRemoveAnchor() {
+    public void RpcRemoveAnchor()
+    {
         GameObject anchorObj = GameObject.Find("anchorObj");
-        if (!anchorObj.GetComponent<PersistoMaticReplicate>().Placing) {
+        if (!anchorObj.GetComponent<PersistoMaticReplicate>().Placing)
+        {
             anchorObj.GetComponent<PersistoMaticReplicate>().TogglePlacing();
         }
     }
 
     //[ClientRpc]
-    //public void RpcSendTargetPose(Vector3 pos, Quaternion rot) {
+    //public void RpcSendTargetPose(Vector3 pos, Quaternion rot)
+    //{
 
     //    GameObject.Find("Target").transform.position = pos;
     //    GameObject.Find("Target").transform.rotation = rot;

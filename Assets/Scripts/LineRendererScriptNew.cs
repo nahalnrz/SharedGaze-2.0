@@ -335,19 +335,19 @@ public class LineRendererScriptNew : MonoBehaviour
             if (poi <= 0.5f)
             {
                 // choose the head position
-                depthInit = -0.6f;
+                depthInit = -0.55f;
                 currentGazePoint = "GazePoint";
             }
             else if (poi < 0.75f)
             {
                 // choose mid pos
-                depthInit = -0.75f;
+                depthInit = -0.70f;
                 currentGazePoint = "GazePoint2";
             }
             else
             {
                 // choose lower position
-                depthInit = -0.65f;
+                depthInit = -0.60f;
                 currentGazePoint = "GazePoint3";
             }
         }
@@ -458,7 +458,7 @@ public class LineRendererScriptNew : MonoBehaviour
             depthValue = 0;
             scanVec1 = target.transform.Find(currentGazePoint).transform.position;
             scanVec2 = new Vector3(scanVec1.x + accuracyOffset, scanVec1.y - heightScanOffset, scanVec1.z);
-            scanVec2 = Quaternion.Euler(0, 0.5f, 0) * scanVec2;
+            scanVec2 = Quaternion.Euler(0, 0.75f, 0) * scanVec2;
             transform.LookAt(scanVec2 + gazeOffset);
             //lr.SetPosition(1, transform.position + range * this.transform.forward);
         }
@@ -468,7 +468,7 @@ public class LineRendererScriptNew : MonoBehaviour
             depthValue = 0;
             scanVec1 = target.transform.Find(currentGazePoint).transform.position;
             scanVec2 = new Vector3(scanVec1.x + accuracyOffset, scanVec1.y - heightScanOffset, scanVec1.z);
-            scanVec2 = Quaternion.Euler(0, 1f, 0) * scanVec2;
+            scanVec2 = Quaternion.Euler(0, 1.5f, 0) * scanVec2;
             transform.LookAt(scanVec2 + gazeOffset);
             //lr.SetPosition(1, transform.position + range * this.transform.forward);
         }
@@ -478,7 +478,7 @@ public class LineRendererScriptNew : MonoBehaviour
             depthValue = 0;
             scanVec1 = target.transform.Find(currentGazePoint).transform.position;
             scanVec2 = new Vector3(scanVec1.x + accuracyOffset, scanVec1.y - heightScanOffset, scanVec1.z);
-            scanVec2 = Quaternion.Euler(0, 1.5f, 0) * scanVec2;
+            scanVec2 = Quaternion.Euler(0, 2.25f, 0) * scanVec2;
             transform.LookAt(scanVec2 + gazeOffset);
             //lr.SetPosition(1, transform.position + range * this.transform.forward);
         }
@@ -488,7 +488,7 @@ public class LineRendererScriptNew : MonoBehaviour
             depthValue = 0;
             scanVec1 = target.transform.Find(currentGazePoint).transform.position;
             scanVec2 = new Vector3(scanVec1.x + accuracyOffset, scanVec1.y - heightScanOffset, scanVec1.z);
-            scanVec2 = Quaternion.Euler(0, 2f, 0) * scanVec2;
+            scanVec2 = Quaternion.Euler(0, 3f, 0) * scanVec2;
             transform.LookAt(scanVec2 + gazeOffset);
             //lr.SetPosition(1, transform.position + range * this.transform.forward);
         }
@@ -498,7 +498,7 @@ public class LineRendererScriptNew : MonoBehaviour
             depthValue = 0;
             scanVec1 = target.transform.Find(currentGazePoint).transform.position;
             scanVec2 = new Vector3(scanVec1.x + accuracyOffset, scanVec1.y - heightScanOffset, scanVec1.z);
-            scanVec2 = Quaternion.Euler(0,2.5f, 0) * scanVec2;
+            scanVec2 = Quaternion.Euler(0,3.75f, 0) * scanVec2;
             transform.LookAt(scanVec2 + gazeOffset);
             //lr.SetPosition(1, transform.position + range * this.transform.forward);
         }
@@ -508,7 +508,7 @@ public class LineRendererScriptNew : MonoBehaviour
             depthValue = 0;
             scanVec1 = target.transform.Find(currentGazePoint).transform.position;
             scanVec2 = new Vector3(scanVec1.x + accuracyOffset, scanVec1.y - heightScanOffset, scanVec1.z);
-            scanVec2 = Quaternion.Euler(0, 3.0f, 0) * scanVec2;
+            scanVec2 = Quaternion.Euler(0, 4.5f, 0) * scanVec2;
             transform.LookAt(scanVec2 + gazeOffset);
             //lr.SetPosition(1, transform.position + range * this.transform.forward);
         }
@@ -1774,6 +1774,11 @@ public class LineRendererScriptNew : MonoBehaviour
     {
         VHParent.transform.position = anchorObj.transform.position;
         VHParent.transform.rotation = anchorObj.transform.rotation;
+        for (int i = 0; i < zArray.Length; i++)
+        {
+            zArray[i] = VH[i + 1].transform.position.z;
+            VH[i].GetComponent<VHPlacement>().returnZ(zArray[i]);
+        }
         GameObject networkObj = GameObject.FindGameObjectWithTag("player");
         if (!checkState())
             networkObj.SendMessage("MessageToClient", "setToAnchor");
